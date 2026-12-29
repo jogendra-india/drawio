@@ -11,3 +11,14 @@ window.DRAWIO_LIGHTBOX_URL = null; // Replace with your lightbox URL, eg. https:
 window.DRAW_MATH_URL = 'math4/es5';
 window.DRAWIO_CONFIG = null; // Replace with your custom draw.io configurations. For more details, https://www.drawio.com/doc/faq/configure-diagram-editor
 urlParams['sync'] = 'manual';
+
+// Added in this fork: the sign-ins of these cloud storages belong to draw.io's own domains and
+// cannot work on this site, so only the device and the browser are offered as storage. This also
+// stops the page from loading Google's API script. A value in the URL, e.g. ?gapi=1, still wins.
+['gapi', 'od', 'gh', 'gl', 'tr', 'ms365'].forEach(function(key)
+{
+	if (urlParams[key] == null)
+	{
+		urlParams[key] = '0';
+	}
+});

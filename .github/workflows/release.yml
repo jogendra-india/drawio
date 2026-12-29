@@ -14,6 +14,7 @@ permissions:
 jobs:
   release:
 
+    if: github.repository == 'jgraph/drawio'
     runs-on: ubuntu-latest
 
     steps:
